@@ -1,10 +1,9 @@
 import sys
 
 from cli import Command, create_parser
+from commands import list_movies
+from constants import SAVE_DIR, SAVE_FILE
 from file import ensure_save_file
-
-SAVE_DIR = "pyfilm"
-SAVE_FILE = "movies.csv"
 
 
 def main():
@@ -18,7 +17,7 @@ def main():
 
     match args.cmd_name:
         case Command.LIST.value:
-            print("list")
+            list_movies(args.page, args.size)
         case Command.ADD.value:
             print("add")
         case _:

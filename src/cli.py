@@ -20,7 +20,7 @@ def create_parser() -> argparse.ArgumentParser:
     list_cmd = subparsers.add_parser(
         Command.LIST.value, help="list your movie collection"
     )
-    list_cmd.add_argument("-p", "--page", type=int, default=0, help="page to show")
+    list_cmd.add_argument("-p", "--page", type=int, default=1, help="page to show")
     list_cmd.add_argument(
         "-s", "--size", type=int, default=10, help="size of each page"
     )
