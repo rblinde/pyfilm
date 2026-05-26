@@ -1,0 +1,9 @@
+[project]
+name = "pyfilm"
+version = "0.1.0"
+description = "CLI tool to keep track of the movies you watched"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "mypy>=2.1.0",
+]
