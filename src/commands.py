@@ -24,3 +24,11 @@ def list_movies(page: int, size: int) -> None:
     for index, row in enumerate(items):
         print(f"[{start + index + 1}] {row['movie']} - {row['date']}")
     print(f"Showing {len(items)}/{len(data)} movies.")
+
+
+def count_movies() -> None:
+    """
+    Shows the number of entries stored in the collection.
+    """
+    data = read_all(SAVE_DIR, SAVE_FILE)
+    print(len(data))

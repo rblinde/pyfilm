@@ -1,7 +1,7 @@
 import sys
 
 from cli import Command, create_parser
-from commands import list_movies
+from commands import count_movies, list_movies
 from constants import SAVE_DIR, SAVE_FILE
 from file import ensure_save_file
 
@@ -18,6 +18,8 @@ def main():
     match args.cmd_name:
         case Command.LIST.value:
             list_movies(args.page, args.size)
+        case Command.COUNT.value:
+            count_movies()
         case Command.ADD.value:
             print("add")
         case _:

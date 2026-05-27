@@ -5,6 +5,7 @@ from enum import Enum
 class Command(Enum):
     ADD = "add"
     LIST = "list"
+    COUNT = "count"
 
 
 def create_parser() -> argparse.ArgumentParser:
@@ -17,6 +18,13 @@ def create_parser() -> argparse.ArgumentParser:
         help="additional help",
         dest="cmd_name",
     )
+
+    # Counting movies
+    subparsers.add_parser(
+        Command.COUNT.value, help="retrieve the number of tracked movies"
+    )
+
+    # Listing movies
     list_cmd = subparsers.add_parser(
         Command.LIST.value, help="list your movie collection"
     )
@@ -24,6 +32,8 @@ def create_parser() -> argparse.ArgumentParser:
     list_cmd.add_argument(
         "-s", "--size", type=int, default=10, help="size of each page"
     )
+
+    # Adding movies
     add_cmd = subparsers.add_parser(
         Command.ADD.value, help="add a movie to your collection"
     )
