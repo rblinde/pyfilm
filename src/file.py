@@ -28,6 +28,9 @@ def create_save_file(path: Path) -> None:
 
 
 def read_all(path: str, filename: str) -> list[dict[str, str]]:
+    """
+    Reads entire file and returns data as a `list` of `dict`s.
+    """
     file_path = Path.joinpath(Path.home(), path, filename)
     with open(file_path, "r", newline="") as file:
         reader = csv.DictReader(file)
@@ -41,3 +44,18 @@ def append_to_file(path: str, filename: str, line: str) -> None:
     file_path = Path.joinpath(Path.home(), path, filename)
     with open(file_path, "a", newline="") as file:
         file.write(f"\n{line}")
+
+
+def remove_line_from_file(path: str, filename: str, index: int) -> None:
+    """
+    Removes line with index `index` from file.
+    """
+    file_path = Path.joinpath(Path.home(), path, filename)
+    with open(file_path, "r+", newline="") as file:
+        lines = file.readlines()
+        file.seek(0)
+
+        for i, line in enumerate(lines):
+            if i != index:
+                file.write(line)
+        file.truncate()

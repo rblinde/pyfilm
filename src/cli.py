@@ -8,9 +8,13 @@ class Command(Enum):
     ADD = "add"
     LIST = "list"
     COUNT = "count"
+    REMOVE = "remove"
 
 
 def create_parser() -> argparse.ArgumentParser:
+    """
+    Creates parser with all (sub)commands.
+    """
     parser = argparse.ArgumentParser(
         prog="pyfilm.py",
         description="CLI tool to keep track of the movies you watched",
@@ -42,10 +46,16 @@ def create_parser() -> argparse.ArgumentParser:
     add_cmd.add_argument("title", type=str, help="the movie you want to record")
     add_cmd.add_argument("date", type=str, nargs="?", help="date you watched the movie")
 
+    # Removing movies
+    remove_cmd = subparsers.add_parser(
+        Command.REMOVE.value, help="remove a movie from your collection"
+    )
+    remove_cmd.add_argument("index", type=int, help="the index of the movie to remove")
+
     return parser
 
 
-def parse_date(date_str: str) -> datetime:
+def parse_date(date_str: str | None) -> datetime:
     """
     Tries to parse `date_str` into YYYY-MM-DD format, exists on failure.
     """

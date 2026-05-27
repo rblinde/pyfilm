@@ -2,7 +2,7 @@ import sys
 
 from cli import parse_date
 from constants import SAVE_DIR, SAVE_FILE
-from file import append_to_file, read_all
+from file import append_to_file, read_all, remove_line_from_file
 
 
 def list_movies(page: int, size: int) -> None:
@@ -49,3 +49,17 @@ def add_movie(title: str, date_str: str | None) -> None:
     line = f"{date.date()},{title}"
     append_to_file(SAVE_DIR, SAVE_FILE, line)
     print(f'Movie "{title}" added to the collection!')
+
+
+def remove_movie(index: int) -> None:
+    """
+    Removes a movie from the collection if `index` can be found.
+    """
+    data = read_all(SAVE_DIR, SAVE_FILE)
+    if index < 1 or index > len(data):
+        print("error: invalid index")
+        sys.exit(1)
+
+    to_remove = data[index - 1]
+    remove_line_from_file(SAVE_DIR, SAVE_FILE, index)  # skip header
+    print(f'Movie "{to_remove["movie"]}" removed from the collection!')

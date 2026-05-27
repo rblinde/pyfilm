@@ -1,12 +1,15 @@
 import sys
 
 from cli import Command, create_parser
-from commands import add_movie, count_movies, list_movies
+from commands import add_movie, count_movies, list_movies, remove_movie
 from constants import SAVE_DIR, SAVE_FILE
 from file import ensure_save_file
 
 
 def main():
+    """
+    Appliation entry point.
+    """
     parser = create_parser()
     args = parser.parse_args()
 
@@ -22,6 +25,8 @@ def main():
             count_movies()
         case Command.ADD.value:
             add_movie(args.title, args.date)
+        case Command.REMOVE.value:
+            remove_movie(args.index)
         case _:
             parser.print_help()
 
