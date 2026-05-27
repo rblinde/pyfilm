@@ -10,10 +10,21 @@ def ensure_save_file(path: str, filename: str) -> bool:
         save_dir = Path.joinpath(Path.home(), path)
         save_dir.mkdir(exist_ok=True, parents=True)
         save_file = Path.joinpath(save_dir, filename)
-        save_file.touch()
+        if save_file.exists():
+            return True
+
+        create_save_file(save_file)
         return True
     except Exception:
         return False
+
+
+def create_save_file(path: Path) -> None:
+    """
+    Creates csv file with header row to ease adding movies.
+    """
+    with open(path, "w") as file:
+        file.write("date,movie\n")
 
 
 def read_all(path: str, filename: str) -> list[dict[str, str]]:
