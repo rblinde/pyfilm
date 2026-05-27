@@ -32,3 +32,12 @@ def read_all(path: str, filename: str) -> list[dict[str, str]]:
     with open(file_path, "r", newline="") as file:
         reader = csv.DictReader(file)
         return [row for row in reader]
+
+
+def append_to_file(path: str, filename: str, line: str) -> None:
+    """
+    Adds a single line to the save file.
+    """
+    file_path = Path.joinpath(Path.home(), path, filename)
+    with open(file_path, "a", newline="") as file:
+        file.write(f"\n{line}")

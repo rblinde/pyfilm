@@ -1,4 +1,6 @@
 import argparse
+import sys
+from datetime import datetime
 from enum import Enum
 
 
@@ -37,7 +39,21 @@ def create_parser() -> argparse.ArgumentParser:
     add_cmd = subparsers.add_parser(
         Command.ADD.value, help="add a movie to your collection"
     )
-    add_cmd.add_argument("film", type=str, help="the movie you want to record")
-    add_cmd.add_argument("date", type=str, help="date you watched the movie")
+    add_cmd.add_argument("title", type=str, help="the movie you want to record")
+    add_cmd.add_argument("date", type=str, nargs="?", help="date you watched the movie")
 
     return parser
+
+
+def parse_date(date_str: str) -> datetime:
+    """
+    Tries to parse `date_str` into YYYY-MM-DD format, exists on failure.
+    """
+    if not date_str:
+        return datetime.now()
+
+    try:
+        return datetime.strptime(date_str, "%Y-%m-%d")
+    except Exception:
+        print("error: invalid date format. Please use YYYY-MM-DD.")
+        sys.exit(1)

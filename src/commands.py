@@ -1,5 +1,8 @@
+import sys
+
+from cli import parse_date
 from constants import SAVE_DIR, SAVE_FILE
-from file import read_all
+from file import append_to_file, read_all
 
 
 def list_movies(page: int, size: int) -> None:
@@ -32,3 +35,17 @@ def count_movies() -> None:
     """
     data = read_all(SAVE_DIR, SAVE_FILE)
     print(len(data))
+
+
+def add_movie(title: str, date_str: str | None) -> None:
+    """
+    Adds a movie to the collection if fields are valid
+    """
+    if not title:
+        print("error: title is required")
+        sys.exit(1)
+
+    date = parse_date(date_str)
+    line = f"{date.date()},{title}"
+    append_to_file(SAVE_DIR, SAVE_FILE, line)
+    print(f'Movie "{title}" added to the collection!')
