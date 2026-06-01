@@ -20,13 +20,13 @@ def main():
 
     match args.cmd_name:
         case Command.LIST.value:
-            list_movies(args.page, args.size)
+            print(list_movies(args.page, args.size))
         case Command.COUNT.value:
-            count_movies()
+            print(count_movies())
         case Command.ADD.value:
-            add_movie(args.title, args.date)
+            print(add_movie(args.title, args.date))
         case Command.REMOVE.value:
-            remove_movie(args.index)
+            print(remove_movie(args.index))
         case _:
             parser.print_help()
 
