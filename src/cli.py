@@ -57,7 +57,7 @@ def create_parser() -> argparse.ArgumentParser:
 
 def parse_date(date_str: str | None) -> datetime:
     """
-    Tries to parse `date_str` into YYYY-MM-DD format, exists on failure.
+    Tries to parse `date_str` into YYYY-MM-DD format, exits on failure.
     """
     if not date_str:
         return datetime.now()
